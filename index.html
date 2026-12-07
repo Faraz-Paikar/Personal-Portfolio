@@ -135,10 +135,11 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);fl
 .pc.feat{grid-column:span 2}
 @media(max-width:640px){.pc.feat{grid-column:auto}}
 .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-.stack span{font:500 12.5px 'JetBrains Mono',monospace;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--cy)}
+.stack span{display:inline-flex;align-items:center;gap:6px;font:500 12.5px 'JetBrains Mono',monospace;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--cy)}
 </style>
+<style>.stack span svg{height:15px;width:auto;max-width:28px;flex:none}</style>
 <section class="band" id="projects"><div class="wrap">
-  <div class="sec-h"><h2>Projects</h2><p>Full-stack web applications I've designed, built and tested.</p></div>
+  <div class="sec-h"><h2>Projects</h2></div>
   <div class="grid" id="proj"></div>
 </div></section>
 
@@ -154,7 +155,7 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);fl
 .pills span:hover{border-color:var(--cy);color:var(--cy)}
 </style>
 <section class="band" id="skills"><div class="wrap">
-  <div class="sec-h"><h2>Skills</h2><p>The technologies I use across networking, development and day-to-day operations.</p></div>
+  <div class="sec-h"><h2>Skills</h2></div>
   <div class="skills" id="sk"></div>
 </div></section>
 
@@ -191,7 +192,7 @@ footer .fl{display:flex;gap:20px;flex-wrap:wrap}footer a{text-decoration:none}fo
 </div></section>
 <footer><div class="wrap"><span>© <span id="yr"></span> Faraz Paikar · Toronto, Canada</span><span class="fl"><a href="https://www.linkedin.com/in/farazpaikar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Faraz-Paikar?tab=repositories" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a><a href="#top">Back to top ↑</a></span></div></footer>
 
-<script src="js/skill-icons.js?v=5"></script>
+<script src="js/skill-icons.js?v=6"></script>
 <script>
 document.documentElement.classList.add('js');
 {
@@ -242,7 +243,7 @@ const SK=[
 const card=j=>`<div class="rv job${j.now?' now':''}${j.next?' next':''}"><div class="when"><b>${esc(j.w[0])}</b><span>${esc(j.w[1])}</span></div><span class="dot"></span><div class="card glass"><div class="head"><div class="hl">${j.img?`<span class="lg img"><img src="${esc(j.img)}" alt="${esc(j.n||j.m)} logo" style="--h:${+j.h||26}px"></span>`:`<span class="lg${j.m.length>3?' txt':''}">${esc(j.m)}</span>`}${j.now&&!j.nb?'<span class="badge">Current</span>':''}${j.pt?'<span class="badge up">Part-time</span>':''}</div><h3>${esc(j.t)}</h3><div class="co">${esc(j.c)}</div></div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
 document.getElementById('jobs').innerHTML=JOBS.map(card).join('');
 document.getElementById('edu').innerHTML=EDU.map(card).join('');
-document.getElementById('proj').innerHTML=PROJ.map(p=>`<div class="rv pc glass${p.f?' feat':''}"><div class="ico">${ic[p.i]}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="stack">${p.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+document.getElementById('proj').innerHTML=PROJ.map(p=>`<div class="rv pc glass${p.f?' feat':''}"><div class="ico">${ic[p.i]}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="stack">${p.s.map(x=>`<span>${(window.SI||{})[x]||''}${esc(x)}</span>`).join('')}</div></div>`).join('');
 document.getElementById('sk').innerHTML=SK.map(g=>`<div class="rv sg glass"><h3><b></b>${esc(g.h)}</h3><div class="pills">${g.l.map(x=>`<span>${(window.SI||{})[x]||''}${esc(x)}</span>`).join('')}</div></div>`).join('');
 document.getElementById('ct').innerHTML=CONTACT.map((c,n)=>`<div class="ci">${(window.SI||{})['c:'+c.k]?`<div class="ic logo">${window.SI['c:'+c.k]}</div>`:`<div class="ic">${c.ic}</div>`}<span class="k">${esc(c.k)}</span><span class="v">${esc(c.v)}</span><div class="row"><a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.open)} →</a><button data-n="${n}">Copy</button></div></div>`).join('');
 document.getElementById('ct').addEventListener('click',e=>{
