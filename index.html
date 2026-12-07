@@ -191,7 +191,7 @@ footer .fl{display:flex;gap:20px;flex-wrap:wrap}footer a{text-decoration:none}fo
 </div></section>
 <footer><div class="wrap"><span>© <span id="yr"></span> Faraz Paikar · Toronto, Canada</span><span class="fl"><a href="https://www.linkedin.com/in/farazpaikar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Faraz-Paikar?tab=repositories" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a><a href="#top">Back to top ↑</a></span></div></footer>
 
-<script src="js/skill-icons.js?v=4"></script>
+<script src="js/skill-icons.js?v=5"></script>
 <script>
 document.documentElement.classList.add('js');
 {
@@ -236,7 +236,7 @@ const PROJ=[
 const SK=[
   {h:'Programming & development',l:['Python','JavaScript','HTML','CSS','Flask','Git','CI/CD','REST APIs','Pytest']},
   {h:'Networking & security',l:['TCP/IP','VLANs','Subnets','Firewalls','VPNs','Wireshark','Packet Tracer','Routing','Cisco','Arista']},
-  {h:'Tools & platforms',l:['Linux','AWS','SQL','NetBox','JIRA','ServiceNow','Confluence','Power BI','Microsoft 365']}
+  {h:'Tools & platforms',l:['Linux','AWS','SQL','NetBox','JIRA','ServiceNow','Confluence','Power BI','Excel','Microsoft 365','Google Workspace']}
 ];
 
 const card=j=>`<div class="rv job${j.now?' now':''}${j.next?' next':''}"><div class="when"><b>${esc(j.w[0])}</b><span>${esc(j.w[1])}</span></div><span class="dot"></span><div class="card glass"><div class="head"><div class="hl">${j.img?`<span class="lg img"><img src="${esc(j.img)}" alt="${esc(j.n||j.m)} logo" style="--h:${+j.h||26}px"></span>`:`<span class="lg${j.m.length>3?' txt':''}">${esc(j.m)}</span>`}${j.now&&!j.nb?'<span class="badge">Current</span>':''}${j.pt?'<span class="badge up">Part-time</span>':''}</div><h3>${esc(j.t)}</h3><div class="co">${esc(j.c)}</div></div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
