@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only dark">
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#05070d">
-<title>Faraz Paikar — Portfolio</title>
+<title>Faraz — Portfolio</title>
 <meta name="description" content="Faraz Paikar — networking, IT security and automation. Experience at Scotiabank, Bell Canada and CBC/Radio-Canada; Business Technology Analyst, OpTech &amp; Cyber at Deloitte; Master of IT, Ontario Tech University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -70,14 +70,19 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);fl
 .btn.solid{background:var(--or);color:#fff;box-shadow:0 10px 30px -10px rgba(47,107,255,.7)}
 .btn.solid:hover{transform:translateY(-2px);background:#4f86ff}
 .btn.ghost{border:1px solid var(--ln);background:var(--gl)}.btn.ghost:hover{border-color:var(--cy)}
-@media(max-width:900px){.hero .wrap{min-height:0}}
+.hero .wrap{justify-content:space-between;gap:clamp(32px,5vw,72px)}
+.pf{flex:none;position:relative;width:clamp(240px,26vw,340px);aspect-ratio:1}
+.pf::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(127,178,255,.45)}
+.pf img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--or);box-shadow:0 0 0 8px rgba(47,107,255,.14),0 24px 70px -18px rgba(47,107,255,.75)}
+@media(max-width:900px){.hero .wrap{min-height:0;flex-direction:column-reverse;align-items:flex-start;gap:36px}.pf{width:180px}}
 </style>
 <header class="hero band" id="top"><div class="wrap">
   <div>
-    <h1>Faraz Paikar<span>Networking, security &amp; automation</span></h1>
-    <p>Business Technology Analyst in OpTech &amp; Cyber at Deloitte and a graduate of Ontario Tech University's Master of IT in IT Security &amp; AI. I've upgraded and automated enterprise networks at CBC/Radio-Canada, built network solutions and AI automation at Bell Canada, and resolved digital banking issues at Scotiabank. I like making infrastructure reliable, secure and easy to run.</p>
+    <h1>Faraz Paikar<span>Technology analyst · Networking &amp; security</span></h1>
+    <p>Business Technology Analyst at Deloitte with a Master's in IT Security &amp; AI from Ontario Tech University. I build secure, reliable networks and automate the work around them.</p>
     <div class="btns"><a class="btn solid" href="#contact">Let's connect →</a><a class="btn ghost" href="#experience">View experience</a></div>
   </div>
+  <div class="pf"><img src="img/faraz.jpg" alt="Faraz Paikar" width="600" height="600"></div>
 </div></header>
 
 <style>
@@ -109,7 +114,7 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);fl
 @media(max-width:700px){.rail{--dc:0px;--rc:30px}.job:not(:last-child)::before{left:14px;top:12px;bottom:-40px}.job{grid-template-columns:30px minmax(0,1fr)}.job .dot{grid-column:1;grid-row:1;margin-top:3px;justify-self:start;margin-left:6px}.job .when{grid-column:2;grid-row:1;text-align:left;flex-direction:row;align-items:baseline;gap:8px;padding:0 0 10px}.job .card{grid-column:2;grid-row:2}}
 </style>
 <section class="band" id="experience"><div class="wrap">
-  <div class="sec-h"><h2>Experience</h2><p>Enterprise networking, technical sales, automation and client-facing work, from my current role back to my first internship.</p></div>
+  <div class="sec-h"><h2>Experience</h2></div>
   <div class="rail" id="jobs"></div>
 </div></section>
 
@@ -144,7 +149,8 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);fl
 .sg h3{font-size:17px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .sg h3 b{width:10px;height:10px;border-radius:50%;background:var(--or)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills span{padding:7px 13px;border-radius:10px;border:1px solid var(--ln);font-size:14.5px;font-weight:500;background:rgba(255,255,255,.04);transition:.2s}
+.pills span{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 10px;border-radius:10px;border:1px solid var(--ln);font-size:14.5px;font-weight:500;background:rgba(255,255,255,.04);transition:.2s}
+.pills span svg{width:18px;height:18px;flex:none}
 .pills span:hover{border-color:var(--cy);color:var(--cy)}
 </style>
 <section class="band" id="skills"><div class="wrap">
@@ -157,17 +163,17 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);fl
 <style>
 .contact .box{padding:clamp(28px,4vw,52px);background:linear-gradient(135deg,rgba(47,107,255,.16),rgba(127,178,255,.08));border-color:rgba(255,255,255,.2)}
 .contact .lead{color:var(--mut);max-width:36em;margin:16px 0 30px}
-.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.cgrid{grid-template-columns:1fr}}
-.ci{border:1px solid var(--ln);border-radius:20px;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center;background:rgba(5,7,13,.55);transition:.25s}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.cgrid{grid-template-columns:1fr}}
+.ci{border:1px solid var(--ln);border-radius:20px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center;background:rgba(5,7,13,.55);transition:.25s}
 .ci:hover{border-color:rgba(127,178,255,.6);transform:translateY(-3px)}
-.ci .ic{grid-row:span 2;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#2f6bff,#173a8f)}
-.ci .ic svg{width:37px;height:30px}
+.ci .ic{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#2f6bff,#173a8f)}
+.ci .ic svg{width:28px;height:24px}
+.ci .ic.logo{background:rgba(255,255,255,.07);border:1px solid var(--ln)}.ci .ic.logo svg{width:26px;height:26px}
 .ci .k{font:500 13px 'JetBrains Mono',monospace;color:var(--cy)}
-.ci .v{font:600 clamp(16px,2vw,19px) Sora,sans-serif;overflow-wrap:anywhere}
-.ci .row{grid-column:1/-1;display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.ci button,.ci a.go{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ci .v{grid-column:1/-1;margin-top:8px;font:600 clamp(13.5px,1.35vw,17px) Sora,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .row{grid-column:1/-1;display:flex;gap:10px;margin-top:14px;flex-wrap:nowrap}
+.ci button,.ci a.go{white-space:nowrap;min-height:42px;padding:0 14px;font-size:14px!important;border-radius:12px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .ci a.go{background:var(--or);border-color:var(--or)}
 .ci a.go:hover{background:#4f86ff}.ci button:hover{border-color:var(--cy)}
 .where{margin:22px 0 0;color:var(--mut);font-size:15px}
@@ -183,8 +189,9 @@ footer .fl{display:flex;gap:20px;flex-wrap:wrap}footer a{text-decoration:none}fo
     <p class="where">Based in Toronto, Ontario, Canada</p>
   </div>
 </div></section>
-<footer><div class="wrap"><span>© <span id="yr"></span> Faraz Paikar · Toronto, Canada</span><span class="fl"><a href="https://www.linkedin.com/in/farazpaikar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/FarazP1" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a><a href="#top">Back to top ↑</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Faraz Paikar · Toronto, Canada</span><span class="fl"><a href="https://www.linkedin.com/in/farazpaikar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Faraz-Paikar?tab=repositories" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a><a href="#top">Back to top ↑</a></span></div></footer>
 
+<script src="js/skill-icons.js?v=4"></script>
 <script>
 document.documentElement.classList.add('js');
 {
@@ -196,7 +203,7 @@ const CONTACT=[
    ic:'<svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="10" r="5"/><path d="M5 26c1.5-5.5 5.5-8 10-8s8.5 2.5 10 8"/></svg>'},
   {k:'Email',v:'Farazpaikar99@gmail.com',url:'mailto:Farazpaikar99@gmail.com',open:'Send email',copyv:'Farazpaikar99@gmail.com',
    ic:'<svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="22" height="16" rx="3"/><path d="m5 9 10 7 10-7"/></svg>'},
-  {k:'GitHub',v:'github.com/FarazP1',url:'https://github.com/FarazP1',open:'View GitHub',copyv:'https://github.com/FarazP1',
+  {k:'GitHub',v:'github.com/Faraz-Paikar',url:'https://github.com/Faraz-Paikar?tab=repositories',open:'View GitHub',copyv:'https://github.com/Faraz-Paikar',
    ic:'<svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9 5 15l6 6M19 9l6 6-6 6M17 6l-4 18"/></svg>'}
 ];
 
@@ -228,7 +235,7 @@ const PROJ=[
 
 const SK=[
   {h:'Programming & development',l:['Python','JavaScript','HTML','CSS','Flask','Git','CI/CD','REST APIs','Pytest']},
-  {h:'Networking & security',l:['TCP/IP','VLANs','Subnets','Firewalls','VPNs','Wireshark','Routing','Cisco','Arista']},
+  {h:'Networking & security',l:['TCP/IP','VLANs','Subnets','Firewalls','VPNs','Wireshark','Packet Tracer','Routing','Cisco','Arista']},
   {h:'Tools & platforms',l:['Linux','AWS','SQL','NetBox','JIRA','ServiceNow','Confluence','Power BI','Microsoft 365']}
 ];
 
@@ -236,8 +243,8 @@ const card=j=>`<div class="rv job${j.now?' now':''}${j.next?' next':''}"><div cl
 document.getElementById('jobs').innerHTML=JOBS.map(card).join('');
 document.getElementById('edu').innerHTML=EDU.map(card).join('');
 document.getElementById('proj').innerHTML=PROJ.map(p=>`<div class="rv pc glass${p.f?' feat':''}"><div class="ico">${ic[p.i]}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="stack">${p.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
-document.getElementById('sk').innerHTML=SK.map(g=>`<div class="rv sg glass"><h3><b></b>${esc(g.h)}</h3><div class="pills">${g.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
-document.getElementById('ct').innerHTML=CONTACT.map((c,n)=>`<div class="ci"><div class="ic">${c.ic}</div><span class="k">${esc(c.k)}</span><span class="v">${esc(c.v)}</span><div class="row"><a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.open)} →</a><button data-n="${n}">Copy</button></div></div>`).join('');
+document.getElementById('sk').innerHTML=SK.map(g=>`<div class="rv sg glass"><h3><b></b>${esc(g.h)}</h3><div class="pills">${g.l.map(x=>`<span>${(window.SI||{})[x]||''}${esc(x)}</span>`).join('')}</div></div>`).join('');
+document.getElementById('ct').innerHTML=CONTACT.map((c,n)=>`<div class="ci">${(window.SI||{})['c:'+c.k]?`<div class="ic logo">${window.SI['c:'+c.k]}</div>`:`<div class="ic">${c.ic}</div>`}<span class="k">${esc(c.k)}</span><span class="v">${esc(c.v)}</span><div class="row"><a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.open)} →</a><button data-n="${n}">Copy</button></div></div>`).join('');
 document.getElementById('ct').addEventListener('click',e=>{
   const b=e.target.closest('button[data-n]');if(!b)return;
   const v=CONTACT[+b.dataset.n].copyv;
